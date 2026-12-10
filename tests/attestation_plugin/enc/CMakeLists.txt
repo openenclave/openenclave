@@ -10,6 +10,14 @@ add_custom_command(
     edger8r --trusted ${EDL_FILE} --search-path ${PROJECT_SOURCE_DIR}/include
     ${DEFINE_OE_SGX} --search-path ${CMAKE_CURRENT_SOURCE_DIR})
 
+# Keep the generated forwarding stub available behind the test replacement.
+set_source_files_properties(
+  ${CMAKE_CURRENT_BINARY_DIR}/plugin_t.c
+  PROPERTIES
+    COMPILE_DEFINITIONS
+    oe_get_quote_verification_collateral_with_baseline_ocall=oe_test_get_quote_verification_collateral_with_baseline_ocall
+)
+
 add_enclave(
   TARGET
   plugin_mbedtls_enc
@@ -19,6 +27,7 @@ add_enclave(
   mbedtls
   SOURCES
   enc.c
+  collateral_size.c
   ../plugin/tests.c
   ${CMAKE_CURRENT_BINARY_DIR}/plugin_t.c)
 
@@ -35,6 +44,7 @@ if (BUILD_OPENSSL)
     openssl
     SOURCES
     enc.c
+    collateral_size.c
     ../plugin/tests.c
     ${CMAKE_CURRENT_BINARY_DIR}/plugin_t.c)
 
@@ -50,6 +60,7 @@ if (BUILD_OPENSSL)
     openssl_3
     SOURCES
     enc.c
+    collateral_size.c
     ../plugin/tests.c
     ${CMAKE_CURRENT_BINARY_DIR}/plugin_t.c)
 

@@ -13,9 +13,13 @@ enclave {
 
     trusted {
         public void run_runtime_test();
+        public void test_collateral_sizes();
         public void register_sgx();
         public void unregister_sgx();
         public void test_sgx();
+        public void test_report_lifetime();
+        public void test_attester_shutdown_busy();
+        public void test_attester_shutdown_after_release();
         public void test_pck_crl_validation(
             [in, size=evidence_size] const uint8_t* evidence,
             size_t evidence_size,
@@ -24,6 +28,7 @@ enclave {
     };
 
     untrusted {
+        void pause_report_dispatch();
         void host_verify(
             [in] const oe_uuid_t* format_id,
             bool wrapped_with_header,

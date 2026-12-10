@@ -19,6 +19,11 @@
 
 #define SKIP_RETURN_CODE 2
 
+void pause_report_dispatch()
+{
+    OE_TEST(false);
+}
+
 void host_verify(
     const oe_uuid_t* format_id,
     bool wrapped_with_header,
@@ -126,6 +131,7 @@ int main(int argc, const char* argv[])
 
     OE_TEST_CODE(run_runtime_test(enclave), OE_OK);
     OE_TEST_CODE(register_sgx(enclave), OE_OK);
+    OE_TEST_CODE(test_collateral_sizes(enclave), OE_OK);
     OE_TEST_CODE(test_sgx(enclave), OE_OK);
     OE_TEST_CODE(unregister_sgx(enclave), OE_OK);
     OE_TEST_CODE(oe_terminate_enclave(enclave), OE_OK);
