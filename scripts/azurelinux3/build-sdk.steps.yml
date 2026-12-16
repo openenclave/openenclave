@@ -1,0 +1,16 @@
+# Copyright (c) Open Enclave SDK contributors.
+# Licensed under the MIT License.
+# Reusable Azure Pipelines / OneBranch steps for a disposable AZL3 tools job.
+# The caller owns checkout, the tool image, artifact upload and promotion policy.
+parameters:
+- name: sourceDirectory
+  type: string
+- name: artifactDirectory
+  type: string
+
+steps:
+- bash: bash "$OE_SOURCE/scripts/azurelinux3/build-sdk.sh"
+  displayName: Build mitigated Azure Linux 3 SDK and test installed RPM
+  env:
+    OE_SOURCE: ${{ parameters.sourceDirectory }}
+    OE_OUTPUT: ${{ parameters.artifactDirectory }}

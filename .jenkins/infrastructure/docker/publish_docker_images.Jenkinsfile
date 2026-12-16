@@ -44,6 +44,14 @@ pipeline {
                                     """
                                     if (params.PUBLISH_AZL3_SDK_PREVIEW) {
                                         sh "docker pull ${params.CONTAINER_REPO}/openenclave-azl3-openssl35:${params.LINUX_TAG}"
+                                        if (params.PUBLISH_VERSION_FILE) {
+                                            // Capture metadata before Docker cleanup and the documentation checkout.
+                                            env.AZL3_PREVIEW_VERSIONS = sh(returnStdout: true, script: '''
+                                                docker run --rm -i --entrypoint /bin/sh \
+                                                    "$CONTAINER_REPO/openenclave-azl3-openssl35:$LINUX_TAG" -s \
+                                                    < .jenkins/infrastructure/docker/azl3-preview-versions.sh
+                                            ''').trim()
+                                        }
                                     }
                                 }
                             }
@@ -213,7 +221,7 @@ pipeline {
                                 """
                                 if (params.PUBLISH_AZL3_SDK_PREVIEW) {
                                     sh """
-                                        echo "| Azure Linux 3 SDK Integration Preview (OpenSSL 3.5) | ${params.CONTAINER_REPO}/openenclave-azl3-openssl35:${params.LINUX_TAG} | ${OE_VERSION} | Intel AZL3 Preview | Intel DCAP Preview |" >> DOCKER_IMAGES_new.md
+                                        echo "| Azure Linux 3 SDK Integration Preview (OpenSSL 3.5) | ${params.CONTAINER_REPO}/openenclave-azl3-openssl35:${params.LINUX_TAG} | ${OE_VERSION} | \$AZL3_PREVIEW_VERSIONS |" >> DOCKER_IMAGES_new.md
                                     """
                                 }
                             }
