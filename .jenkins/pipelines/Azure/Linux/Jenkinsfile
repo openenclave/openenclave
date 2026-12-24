@@ -26,7 +26,7 @@ try{
             "Host verification 2004 Debug":                          { tests.ACCHostVerificationTest('20.04', 'Debug', 'clang-11', params.PULL_REQUEST_ID) },
             "Host verification 2204 Debug":                          { tests.ACCHostVerificationTest('22.04', 'Debug', 'clang-11', params.PULL_REQUEST_ID) },
             "Package ACC2004 Debug ControlFlow":                     { tests.ACCPackageTest('20.04', 'Debug', 'ControlFlow', false, false, params.PULL_REQUEST_ID) },
-            "Package ACC2004 Debug ControlFlow":                     { tests.ACCPackageTest('22.04', 'Debug', 'ControlFlow', false, false, params.PULL_REQUEST_ID) },
+            "Package ACC2204 Debug ControlFlow":                     { tests.ACCPackageTest('22.04', 'Debug', 'ControlFlow', false, false, params.PULL_REQUEST_ID) },
             "ACC2004 v3 clang-11 RelWithDebInfo ControlFlow":        { tests.ACCTest(globalvars.AGENTS_LABELS["acc-v3-ubuntu-20.04"], 'clang-11', 'RelWithDebInfo', 'ControlFlow',       false, false, false, false, params.PULL_REQUEST_ID) },
             "ACC2204 v3 clang-11 RelWithDebInfo ControlFlow":        { tests.ACCTest(globalvars.AGENTS_LABELS["acc-v3-ubuntu-22.04"], 'clang-11', 'RelWithDebInfo', 'ControlFlow',       false, false, false, false, params.PULL_REQUEST_ID) },
             "ACC2004 v3 clang-11 RelWithDebInfo ControlFlow-Clang":  { tests.ACCTest(globalvars.AGENTS_LABELS["acc-v3-ubuntu-20.04"], 'clang-11', 'RelWithDebInfo', 'ControlFlow-Clang', false, false, false, false, params.PULL_REQUEST_ID) },
